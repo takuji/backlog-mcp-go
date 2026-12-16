@@ -1,0 +1,711 @@
+{
+  "add_comment": {
+    "additionalProperties": false,
+    "description": "課題にコメントを追加する",
+    "properties": {
+      "content": {
+        "description": "コメント本文",
+        "type": "string"
+      },
+      "issue_key": {
+        "description": "課題キー(例: \"PROJ-123\")",
+        "type": "string"
+      }
+    },
+    "required": [
+      "issue_key",
+      "content"
+    ],
+    "type": "object"
+  },
+  "count_documents": {
+    "additionalProperties": false,
+    "description": "プロジェクトのドキュメント数を取得する",
+    "properties": {
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_key"
+    ],
+    "type": "object"
+  },
+  "count_pull_requests": {
+    "additionalProperties": false,
+    "description": "条件に合うプルリクエストの件数を返す。状態IDは 1=Open, 2=Closed, 3=Merged。",
+    "properties": {
+      "assignee_ids": {
+        "description": "担当者IDで絞り込み(list_users で取得できる)",
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "created_user_ids": {
+        "description": "作成者IDで絞り込み",
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "issue_ids": {
+        "description": "関連課題IDで絞り込み",
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      },
+      "repository_name": {
+        "description": "リポジトリ名(list_repositories で取得できる)",
+        "type": "string"
+      },
+      "status_ids": {
+        "description": "状態IDで絞り込み(1=Open, 2=Closed, 3=Merged)",
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "project_key",
+      "repository_name"
+    ],
+    "type": "object"
+  },
+  "count_unread_notifications": {
+    "additionalProperties": false,
+    "description": "未読の通知件数を返す。通知そのものが未読のものを数える(対象の課題を直接開いて読んだかは条件に含めない)。",
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "count_watchings": {
+    "additionalProperties": false,
+    "description": "更新のある(未読の)ウォッチの件数を返す",
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "count_wikis": {
+    "additionalProperties": false,
+    "description": "プロジェクトのWikiページ数を取得する",
+    "properties": {
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_key"
+    ],
+    "type": "object"
+  },
+  "create_document": {
+    "additionalProperties": false,
+    "description": "ドキュメントを新規作成する。content は Markdown として解釈される。ドキュメントの更新APIはBacklogに存在しないため、作成後の変更はできない",
+    "properties": {
+      "content": {
+        "description": "本文(Markdownとして解釈される)",
+        "type": "string"
+      },
+      "emoji": {
+        "description": "タイトル前に表示する絵文字(1文字)",
+        "type": "string"
+      },
+      "parent_id": {
+        "description": "指定すると、そのドキュメントの子として作成される",
+        "type": "string"
+      },
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      },
+      "title": {
+        "description": "ドキュメントのタイトル",
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_key",
+      "title",
+      "content"
+    ],
+    "type": "object"
+  },
+  "create_issue": {
+    "additionalProperties": false,
+    "description": "Backlogに課題を作成する。issue_type_id は get_project で事前に取得すること。優先度は省略時「中」",
+    "properties": {
+      "assignee_id": {
+        "description": "担当者のユーザーID(list_users で取得できる)",
+        "type": "integer"
+      },
+      "description": {
+        "description": "課題の説明",
+        "type": "string"
+      },
+      "due_date": {
+        "description": "期限日(YYYY-MM-DD)",
+        "type": "string"
+      },
+      "issue_type_id": {
+        "description": "課題種別ID(get_project で取得できる)",
+        "type": "integer"
+      },
+      "priority_id": {
+        "description": "優先度ID(2=高, 3=中, 4=低。省略時3)",
+        "type": "integer"
+      },
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      },
+      "summary": {
+        "description": "課題の件名",
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_key",
+      "summary",
+      "issue_type_id"
+    ],
+    "type": "object"
+  },
+  "create_wiki": {
+    "additionalProperties": false,
+    "description": "Wikiページを新規作成する",
+    "properties": {
+      "content": {
+        "description": "ページ本文",
+        "type": "string"
+      },
+      "mail_notify": {
+        "description": "プロジェクトメンバーにメール通知するか(省略時false)",
+        "type": "boolean"
+      },
+      "name": {
+        "description": "ページ名",
+        "type": "string"
+      },
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_key",
+      "name",
+      "content"
+    ],
+    "type": "object"
+  },
+  "document_tree": {
+    "additionalProperties": false,
+    "description": "プロジェクトのドキュメントの階層構造(ID・名前のみ)を取得する。全体像の把握や目的のドキュメントを探すのに使う。ゴミ箱の中身は含まない",
+    "properties": {
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_key"
+    ],
+    "type": "object"
+  },
+  "download_document_attachment": {
+    "additionalProperties": false,
+    "description": "ドキュメントの添付ファイルをダウンロードする。ファイルは ~/Downloads/backlog-mcp/ に保存され、返り値の path で開ける。画像とテキストは内容も返す",
+    "properties": {
+      "attachment_id": {
+        "description": "添付ファイルID(get_document の attachments に含まれる)",
+        "type": "string"
+      },
+      "document_id": {
+        "description": "ドキュメントID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "document_id",
+      "attachment_id"
+    ],
+    "type": "object"
+  },
+  "download_issue_attachment": {
+    "additionalProperties": false,
+    "description": "課題の添付ファイルをダウンロードする。ファイルは ~/Downloads/backlog-mcp/ に保存され、返り値の path で開ける(open コマンドなど)。画像とテキストは内容も返す",
+    "properties": {
+      "attachment_id": {
+        "description": "添付ファイルID(get_issue の attachments に含まれる)",
+        "type": "string"
+      },
+      "issue_key": {
+        "description": "課題キー(例: \"PROJ-123\")",
+        "type": "string"
+      }
+    },
+    "required": [
+      "issue_key",
+      "attachment_id"
+    ],
+    "type": "object"
+  },
+  "download_wiki_attachment": {
+    "additionalProperties": false,
+    "description": "Wikiページの添付ファイルをダウンロードする。ファイルは ~/Downloads/backlog-mcp/ に保存され、返り値の path で開ける。画像とテキストは内容も返す",
+    "properties": {
+      "attachment_id": {
+        "description": "添付ファイルID(get_wiki の attachments に含まれる)",
+        "type": "string"
+      },
+      "wiki_id": {
+        "description": "WikiページのID",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "wiki_id",
+      "attachment_id"
+    ],
+    "type": "object"
+  },
+  "get_document": {
+    "additionalProperties": false,
+    "description": "ドキュメントの詳細を取得する。本文はプレーンテキストで返す(リッチテキストの構造は返さない)",
+    "properties": {
+      "document_id": {
+        "description": "ドキュメントID(文字列。search_documents や document_tree の結果に含まれる)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "document_id"
+    ],
+    "type": "object"
+  },
+  "get_issue": {
+    "additionalProperties": false,
+    "description": "課題の詳細(説明を含む)を取得する",
+    "properties": {
+      "issue_key": {
+        "description": "課題キー(例: \"PROJ-123\")",
+        "type": "string"
+      }
+    },
+    "required": [
+      "issue_key"
+    ],
+    "type": "object"
+  },
+  "get_myself": {
+    "additionalProperties": false,
+    "description": "APIキーのユーザー自身(自分)の情報を取得する",
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "get_project": {
+    "additionalProperties": false,
+    "description": "プロジェクトの詳細と、課題の作成・更新に必要な参照データ(課題種別・状態・カテゴリー・バージョン・優先度のID一覧)をまとめて取得する",
+    "properties": {
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_key"
+    ],
+    "type": "object"
+  },
+  "get_pull_request": {
+    "additionalProperties": false,
+    "description": "プルリクエスト1件の詳細を取得する。本文・ブランチ・コミットハッシュを含む。",
+    "properties": {
+      "number": {
+        "description": "プルリクエスト番号",
+        "type": "integer"
+      },
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      },
+      "repository_name": {
+        "description": "リポジトリ名(list_repositories で取得できる)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_key",
+      "repository_name",
+      "number"
+    ],
+    "type": "object"
+  },
+  "get_space": {
+    "additionalProperties": false,
+    "description": "接続しているBacklogスペースの情報を取得する。どのスペースを見ているか分からないときに使う。timezone はこのスペースの表示タイムゾーンで、APIが返す日時は常にUTC(末尾Z)なので、「今日」「期限切れ」を判断するときはこのタイムゾーンで解釈すること。本文をMarkdownとBacklog記法のどちらで書くかは**このツールでは分からない**。書式はプロジェクトごとに決まるので get_project の text_formatting_rule を見ること",
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "get_wiki": {
+    "additionalProperties": false,
+    "description": "Wikiページの詳細(本文を含む)を取得する",
+    "properties": {
+      "wiki_id": {
+        "description": "WikiページのID(search_wikis の結果に含まれる)",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "wiki_id"
+    ],
+    "type": "object"
+  },
+  "list_comments": {
+    "additionalProperties": false,
+    "description": "課題のコメント一覧を取得する(新しい順)",
+    "properties": {
+      "count": {
+        "description": "取得件数(1-100、省略時20)。新しい順に返す",
+        "type": "integer"
+      },
+      "issue_key": {
+        "description": "課題キー(例: \"PROJ-123\")",
+        "type": "string"
+      }
+    },
+    "required": [
+      "issue_key"
+    ],
+    "type": "object"
+  },
+  "list_document_comments": {
+    "additionalProperties": false,
+    "description": "ドキュメントのコメント一覧を取得する",
+    "properties": {
+      "document_id": {
+        "description": "ドキュメントID(文字列。search_documents や document_tree の結果に含まれる)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "document_id"
+    ],
+    "type": "object"
+  },
+  "list_notifications": {
+    "additionalProperties": false,
+    "description": "自分に届いた通知(お知らせ)を新しい順に取得する。課題への通知には issue_key が入るので get_issue に渡せ、ドキュメントへの通知には document_id が入るので get_document に渡せる。reason_description に通知の理由が日本語で入る。未読の絞り込みはAPI側に無いため、未読だけ知りたい場合は各通知の already_read を見て自分で判定すること(件数だけでよければ count_unread_notifications を使う)。プルリクエストの通知には project_key と repository_name と pull_request_number が入るので、この3つをそのまま get_pull_request に渡せる(project_key が無いと get_pull_request は呼べない)。応答は {notifications, skipped} の形で、skipped は想定外の形で読めなかった通知がある場合にだけ現れる。skipped があるときは、その件数だけ通知が欠けていることを利用者に伝えること。",
+    "properties": {
+      "count": {
+        "description": "取得件数(1-100、省略時20)",
+        "type": "integer"
+      },
+      "max_id": {
+        "description": "このIDより古い通知に絞る(古い通知をたどるページングに使う)",
+        "type": "integer"
+      },
+      "min_id": {
+        "description": "このIDより新しい通知に絞る",
+        "type": "integer"
+      },
+      "sender_id": {
+        "description": "送信者のユーザーIDで絞る(list_users で取得できる)",
+        "type": "integer"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "list_projects": {
+    "additionalProperties": false,
+    "description": "参加しているプロジェクトの一覧(キーと名前)を取得する",
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "list_pull_request_comments": {
+    "additionalProperties": false,
+    "description": "プルリクエストのコメント一覧を取得する。file_path が入っているものはファイル指定のレビューコメントで、position がその行位置。",
+    "properties": {
+      "count": {
+        "description": "取得件数(1-100、省略時20)",
+        "type": "integer"
+      },
+      "number": {
+        "description": "プルリクエスト番号",
+        "type": "integer"
+      },
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      },
+      "repository_name": {
+        "description": "リポジトリ名(list_repositories で取得できる)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_key",
+      "repository_name",
+      "number"
+    ],
+    "type": "object"
+  },
+  "list_repositories": {
+    "additionalProperties": false,
+    "description": "プロジェクトのGitリポジトリ一覧を取得する。name を search_pull_requests / count_pull_requests / get_pull_request / list_pull_request_comments の repository_name に渡せる。",
+    "properties": {
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_key"
+    ],
+    "type": "object"
+  },
+  "list_users": {
+    "additionalProperties": false,
+    "description": "スペースのユーザー一覧を取得する(課題の担当者IDを調べるのに使う)",
+    "properties": {
+      "keyword": {
+        "description": "ユーザー名の部分一致フィルタ(省略時は全ユーザー)",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "list_watchings": {
+    "additionalProperties": false,
+    "description": "自分がウォッチしている課題の一覧を取得する。resource_already_read が false のものは未読の更新がある。issue_key を get_issue に渡せる。unread_only は true のときだけ未読に絞り、false・省略時はどちらもフィルタしない(「既読だけ」を求める用途は無いため)",
+    "properties": {
+      "count": {
+        "description": "取得件数(1-100、省略時20)",
+        "type": "integer"
+      },
+      "sort": {
+        "description": "ソート対象(\"created\" / \"updated\" / \"issueUpdated\"。省略時 issueUpdated)",
+        "type": "string"
+      },
+      "unread_only": {
+        "description": "true にすると更新のある(未読の)ウォッチだけを返す",
+        "type": "boolean"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "search_documents": {
+    "additionalProperties": false,
+    "description": "Backlogのドキュメントを検索する。keyword はタイトルと本文の両方を対象にした全文検索(ページ名しか検索できない search_wikis とは異なる)。結果は要約(ID・タイトル・タグなど)で本文を含まないため、本文を読むには get_document を使う",
+    "properties": {
+      "count": {
+        "description": "取得件数(1-100、省略時20)",
+        "type": "integer"
+      },
+      "keyword": {
+        "description": "検索キーワード",
+        "type": "string"
+      },
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")。省略時は全プロジェクトを検索",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "search_issues": {
+    "additionalProperties": false,
+    "description": "Backlogの課題を検索する。結果は要約(キー・件名・状態・担当者など)の一覧",
+    "properties": {
+      "assignee_ids": {
+        "description": "担当者IDで絞り込み(list_users で取得できる)",
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "count": {
+        "description": "取得件数(1-100、省略時20)",
+        "type": "integer"
+      },
+      "keyword": {
+        "description": "検索キーワード",
+        "type": "string"
+      },
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")。省略時は全プロジェクトを検索",
+        "type": "string"
+      },
+      "status_ids": {
+        "description": "状態IDで絞り込み(get_project で取得できる)",
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "search_pull_requests": {
+    "additionalProperties": false,
+    "description": "リポジトリのプルリクエストを検索する。状態IDは 1=Open, 2=Closed, 3=Merged。既定では新しい順(order=desc)で返す。古い順が必要なら order に \\\"asc\\\" を指定する。sort で並び替えの対象を変えられる(number / issue / status / assigner / createdUser / created / updated)。本文は含まないので全文が必要なら get_pull_request を使う。関連課題があれば issue_key が入るので get_issue に渡せる。",
+    "properties": {
+      "assignee_ids": {
+        "description": "担当者IDで絞り込み(list_users で取得できる)",
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "count": {
+        "description": "取得件数(1-100、省略時20)",
+        "type": "integer"
+      },
+      "created_user_ids": {
+        "description": "作成者IDで絞り込み",
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "issue_ids": {
+        "description": "関連課題IDで絞り込み",
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "order": {
+        "description": "返ってしまうので、このツールでは新しい順を既定にしている",
+        "type": "string"
+      },
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      },
+      "repository_name": {
+        "description": "リポジトリ名(list_repositories で取得できる)",
+        "type": "string"
+      },
+      "sort": {
+        "description": "\"createdUser\" / \"created\" / \"updated\"。省略時 \"number\")",
+        "type": "string"
+      },
+      "status_ids": {
+        "description": "状態IDで絞り込み(1=Open, 2=Closed, 3=Merged)",
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "project_key",
+      "repository_name"
+    ],
+    "type": "object"
+  },
+  "search_wikis": {
+    "additionalProperties": false,
+    "description": "プロジェクトのWikiページを検索する。keyword はページ名の部分一致で、本文は検索できない。本文を探す場合は一覧で候補を絞ってから get_wiki で読むこと。結果は要約(本文を含まない)",
+    "properties": {
+      "keyword": {
+        "description": "ページ名の部分一致フィルタ(本文は検索できない)",
+        "type": "string"
+      },
+      "project_key": {
+        "description": "プロジェクトキー(例: \"PROJ\")",
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_key"
+    ],
+    "type": "object"
+  },
+  "update_issue": {
+    "additionalProperties": false,
+    "description": "課題を更新する。指定したフィールドのみ変更される。状態変更は status_id(get_project で取得)で行う",
+    "properties": {
+      "assignee_id": {
+        "description": "担当者のユーザーID",
+        "type": "integer"
+      },
+      "comment": {
+        "description": "更新と同時に投稿するコメント",
+        "type": "string"
+      },
+      "description": {
+        "description": "説明(変更する場合のみ)",
+        "type": "string"
+      },
+      "due_date": {
+        "description": "期限日(YYYY-MM-DD)",
+        "type": "string"
+      },
+      "issue_key": {
+        "description": "課題キー(例: \"PROJ-123\")",
+        "type": "string"
+      },
+      "priority_id": {
+        "description": "優先度ID(2=高, 3=中, 4=低)",
+        "type": "integer"
+      },
+      "status_id": {
+        "description": "状態ID(get_project で取得できる)",
+        "type": "integer"
+      },
+      "summary": {
+        "description": "件名(変更する場合のみ)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "issue_key"
+    ],
+    "type": "object"
+  },
+  "update_wiki": {
+    "additionalProperties": false,
+    "description": "Wikiページを更新する。指定したフィールドのみ変更される",
+    "properties": {
+      "content": {
+        "description": "新しい本文(変更する場合のみ)",
+        "type": "string"
+      },
+      "mail_notify": {
+        "description": "プロジェクトメンバーにメール通知するか(省略時false)",
+        "type": "boolean"
+      },
+      "name": {
+        "description": "新しいページ名(変更する場合のみ)",
+        "type": "string"
+      },
+      "wiki_id": {
+        "description": "WikiページのID",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "wiki_id"
+    ],
+    "type": "object"
+  }
+}
